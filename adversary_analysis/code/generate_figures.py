@@ -106,8 +106,10 @@ def fig_ladder(comp):
     ax.text(-0.28, 0.025, 'adversary fails more often than not', fontsize=7,
             color='0.4', va='bottom')
     ax.legend(loc='upper left', frameon=False, ncol=2)
-    ax.set_title('Attack success rises with adversary knowledge of the victim,\n'
-                 'not with adversary effort (newly enrolled template)', loc='left')
+    # R2: the title no longer says that success does not rise with adversary effort
+    # (reviewer 2, round 2, comment 9); the practice effect is small but significant
+    ax.set_title('Attack success across the adversary model\n'
+                 '(newly enrolled template)', loc='left')
     save(fig, 'fig1_adversary_ladder')
 
 
@@ -220,7 +222,7 @@ def fig_policy(pol):
                for c in cats]
     fig.legend(handles=handles, loc='lower center', ncol=5, frameon=False,
                bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle('Composition policies change rank between the two adversaries; on M2 to M4,\n'
+    fig.suptitle('Composition policies change rank between the two adversaries; on M3 and M4,\n'
                  'combination is worst against a human and best against a leak',
                  fontsize=9, x=0.02, ha='left')
     fig.tight_layout(rect=[0, 0.05, 1, 0.94])
@@ -245,14 +247,14 @@ def fig_coverage(pol, cov):
                 markerfacecolor='white', markeredgewidth=1.4, alpha=0.95)
 
     for c in cg.index:
-        ax.annotate(c, (cg[c], 0.12), fontsize=7, rotation=90,
+        ax.annotate(c, (cg[c], 0.02), fontsize=7, rotation=90,
                     ha='center', va='bottom', color='0.4')
     ax.set_xlim(0.33, 0.67)
 
     ax.set_xlabel('Proportion of the target password\'s digraphs\n'
                   'covered by the victim\'s other typing')
     ax.set_ylabel('Attack success (false match rate)')
-    ax.set_ylim(0.08, 1.02)
+    ax.set_ylim(0, 1.02)
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.32),
               ncol=2, frameon=False)
     ax.set_title('Attack success against digraph coverage,\n'

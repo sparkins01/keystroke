@@ -25,37 +25,37 @@ By length, best-covered first:
 --------------------------------------------------------------------------------
 Does coverage predict attack success?
 --------------------------------------------------------------------------------
-M1_Manhattan: corr(digraph coverage, leaked-attack FMR) = +0.324 over 5 categories
+M1_Manhattan: corr(digraph coverage, leaked-attack FMR) = -0.511 over 5 categories
 substitution_category  digraph_coverage  leaked_fmr
-          combination             0.353       0.867
-            uppercase             0.472       0.939
-               symbol             0.528       0.919
-              numeric             0.564       0.933
-                 none             0.646       0.890
+          combination             0.353       0.750
+            uppercase             0.472       0.756
+               symbol             0.528       0.750
+              numeric             0.564       0.766
+                 none             0.646       0.708
 
-M2_ShallowML: corr(digraph coverage, leaked-attack FMR) = +0.724 over 5 categories
+M2_ShallowML: corr(digraph coverage, leaked-attack FMR) = +0.568 over 5 categories
 substitution_category  digraph_coverage  leaked_fmr
-          combination             0.353       0.792
-            uppercase             0.472       0.912
-               symbol             0.528       0.915
-              numeric             0.564       0.929
-                 none             0.646       0.893
+          combination             0.353       0.750
+            uppercase             0.472       0.797
+               symbol             0.528       0.808
+              numeric             0.564       0.840
+                 none             0.646       0.784
 
-M3_TypeNet: corr(digraph coverage, leaked-attack FMR) = +0.800 over 5 categories
+M3_TypeNet: corr(digraph coverage, leaked-attack FMR) = +0.725 over 5 categories
 substitution_category  digraph_coverage  leaked_fmr
-          combination             0.353       0.346
-            uppercase             0.472       0.899
-               symbol             0.528       0.867
-              numeric             0.564       0.892
-                 none             0.646       0.875
+          combination             0.353       0.356
+            uppercase             0.472       0.775
+               symbol             0.528       0.766
+              numeric             0.564       0.783
+                 none             0.646       0.705
 
-M4_TypeFormer: corr(digraph coverage, leaked-attack FMR) = +0.693 over 5 categories
+M4_TypeFormer: corr(digraph coverage, leaked-attack FMR) = +0.755 over 5 categories
 substitution_category  digraph_coverage  leaked_fmr
-          combination             0.353       0.487
-            uppercase             0.472       0.858
-               symbol             0.528       0.841
-              numeric             0.564       0.865
-                 none             0.646       0.777
+          combination             0.353       0.438
+            uppercase             0.472       0.796
+               symbol             0.528       0.788
+              numeric             0.564       0.809
+                 none             0.646       0.754
 
 A positive correlation means the attack succeeds precisely where the
 victim's other passwords cover the target's digraphs, which is the

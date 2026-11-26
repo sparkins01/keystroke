@@ -123,6 +123,7 @@ def victim_profile(tables_for_pid, exclude_pw):
     """
     char_by_pw = defaultdict(list)
     digraph_by_pw = defaultdict(list)
+    char_obs, digraph_obs = defaultdict(list), defaultdict(list)
     all_dwells, all_intervals = [], []
     used = set()
     for pw_id, (dw, dg) in tables_for_pid.items():
@@ -131,15 +132,20 @@ def victim_profile(tables_for_pid, exclude_pw):
         used.add(pw_id)
         for k, vals in dw.items():
             char_by_pw[k].append(float(np.median(vals)))
+            char_obs[k].append(np.asarray(vals))
             all_dwells.extend(vals)
         for k, vals in dg.items():
             digraph_by_pw[k].append(float(np.median(vals)))
+            digraph_obs[k].append(np.asarray(vals))
             all_intervals.extend(vals)
     return {
         'char': {k: float(np.median(v)) for k, v in char_by_pw.items()},
         'digraph': {k: float(np.median(v)) for k, v in digraph_by_pw.items()},
         'char_pool': {k: v for k, v in char_by_pw.items()},
         'digraph_pool': {k: v for k, v in digraph_by_pw.items()},
+        # the observed values themselves, one array per password, for the sampled form
+        'char_obs': dict(char_obs),
+        'digraph_obs': dict(digraph_obs),
         'global_dwell': float(np.median(all_dwells)) if all_dwells else np.nan,
         'global_interval': float(np.median(all_intervals)) if all_intervals else np.nan,
         'used_passwords': used,
@@ -218,6 +224,13 @@ def to_raw_sequence(keys, dwells, intervals):
     return compute_raw_sequence(fake_events(keys, dwells, intervals))
 
 
+def draw_observed(arrays, rng):
+    """One observed value: a password is chosen first and then a value within
+    it, so a password typed more often does not dominate the draw."""
+    a = arrays[rng.randint(len(arrays))]
+    return float(a[rng.randint(len(a))])
+
+
 def forge(keys, pop, victim, mode, rng=None):
     """One synthetic feature vector for `keys` under the given attack mode."""
     n = len(keys)
@@ -246,7 +259,27 @@ def forge(keys, pop, victim, mode, rng=None):
             base_d, base_i = pos_d, pos_i
         d, iv = base_d * rd, base_i * ri
 
-    elif mode == 'A4_keyed':
+    elif mode == 'A4_keyed' and rng is not None:
+        # Sampled form (R2 revision): every value is a draw from the observed
+        # distribution. Where the victim's profile has no value for a character
+        # or digraph, the draw is from the population at that position, rescaled
+        # by the victim's overall typing speed.
+        rd = victim['global_dwell'] / pop['global_dwell'] if pop['global_dwell'] else 1.0
+        ri = victim['global_interval'] / pop['global_interval'] if pop['global_interval'] else 1.0
+        D, I = pop['dwell_pool'], pop['interval_pool']
+        d = np.empty(n)
+        for i, k in enumerate(keys):
+            obs = victim['char_obs'].get(k)
+            d[i] = draw_observed(obs, rng) if obs else D[rng.randint(len(D)), i] * rd
+        iv = np.empty(n - 1)
+        for i, pair in enumerate(zip(keys[:-1], keys[1:])):
+            obs = victim['digraph_obs'].get(pair)
+            iv[i] = draw_observed(obs, rng) if obs else I[rng.randint(len(I)), i] * ri
+
+    elif mode in ('A4_keyed', 'A4_keyed_lowvar'):
+        # Median form when rng is None. With rng this is the low-variance form that
+        # R0 and R1 reported as sampled: draws from per-password medians, with a
+        # fixed fallback. Kept as a comparison.
         rd = victim['global_dwell'] / pop['global_dwell'] if pop['global_dwell'] else 1.0
         ri = victim['global_interval'] / pop['global_interval'] if pop['global_interval'] else 1.0
         d = np.empty(n)
@@ -299,6 +332,12 @@ def forgery_rng(pid, pw_id):
     return np.random.RandomState((RNG_SEED * 1000003 + h) % (2 ** 32))
 
 
+def keyed_rng(pid, pw_id, horizon):
+    """Generator for the sampled A4 forgeries, per (victim, password, horizon)."""
+    h = zlib.crc32(f'{pid}|{pw_id}|{horizon}|keyed'.encode())
+    return np.random.RandomState((RNG_SEED * 1000003 + h) % (2 ** 32))
+
+
 def build_forgeries(keys, pop_pw, horizons, pid, pw_id):
     """{label: [(dwells, intervals), ...]} for one victim and password.
 
@@ -332,9 +371,20 @@ def build_forgeries(keys, pop_pw, horizons, pid, pw_id):
                     # noiselessness rather than anything about the victim
                     forgeries[f'{mode}_median{suffix}'] = [
                         forge(keys, pop_pw, vp, mode)]
-                    forgeries[f'{mode}_sampled{suffix}'] = [
-                        forge(keys, pop_pw, vp, mode, rng=rng)
-                        for _ in range(N_STOCHASTIC)]
+                    if mode == 'A4_keyed':
+                        # the low-variance form stays on the shared generator, so that
+                        # the A2 and A3 draws are the ones reported in R1
+                        forgeries[f'A4_keyed_lowvar{suffix}'] = [
+                            forge(keys, pop_pw, vp, 'A4_keyed_lowvar', rng=rng)
+                            for _ in range(N_STOCHASTIC)]
+                        own = keyed_rng(pid, pw_id, horizon)
+                        forgeries[f'{mode}_sampled{suffix}'] = [
+                            forge(keys, pop_pw, vp, mode, rng=own)
+                            for _ in range(N_STOCHASTIC)]
+                    else:
+                        forgeries[f'{mode}_sampled{suffix}'] = [
+                            forge(keys, pop_pw, vp, mode, rng=rng)
+                            for _ in range(N_STOCHASTIC)]
                 else:
                     forgeries[f'{mode}{suffix}'] = [forge(keys, pop_pw, vp, mode)]
             except Exception:

@@ -7,48 +7,48 @@ COMPOSITION (as R0 Table 7 / Fig. 4), delta = 0, 5% budget within category
 ------------------------------------------------------------------------------------
 -- M1_Manhattan
 substitution_category  human_bits  leaked_fmr  leaked_bits
-          combination       0.957       0.875        0.193
-                 none       0.996       0.832        0.266
-              numeric       0.934       0.912        0.132
-               symbol       1.019       0.894        0.162
-            uppercase       0.948       0.914        0.130
+          combination       0.957       0.767        0.382
+                 none       0.996       0.691        0.533
+              numeric       0.934       0.760        0.395
+               symbol       1.019       0.736        0.441
+            uppercase       0.948       0.750        0.416
    best-to-worst vs human : ['symbol', 'none', 'combination', 'uppercase', 'numeric']
-   best-to-worst vs leak  : ['none', 'combination', 'symbol', 'numeric', 'uppercase']
+   best-to-worst vs leak  : ['none', 'symbol', 'uppercase', 'numeric', 'combination']
    Spearman rho = +0.600
-   leaked bits by length: 0.151 to 0.196
+   leaked bits by length: 0.393 to 0.557
 -- M2_ShallowML
 substitution_category  human_bits  leaked_fmr  leaked_bits
-          combination       1.232       0.775        0.368
-                 none       1.475       0.834        0.262
-              numeric       1.324       0.893        0.164
-               symbol       1.543       0.873        0.196
-            uppercase       1.492       0.869        0.203
+          combination       1.232       0.755        0.405
+                 none       1.475       0.755        0.406
+              numeric       1.324       0.815        0.295
+               symbol       1.543       0.779        0.361
+            uppercase       1.492       0.771        0.375
    best-to-worst vs human : ['symbol', 'uppercase', 'none', 'numeric', 'combination']
-   best-to-worst vs leak  : ['combination', 'none', 'uppercase', 'symbol', 'numeric']
-   Spearman rho = -0.400
-   leaked bits by length: 0.224 to 0.257
+   best-to-worst vs leak  : ['none', 'combination', 'uppercase', 'symbol', 'numeric']
+   Spearman rho = -0.200
+   leaked bits by length: 0.320 to 0.440
 -- M3_TypeNet
 substitution_category  human_bits  leaked_fmr  leaked_bits
-          combination       0.871       0.419        1.254
-                 none       1.002       0.776        0.366
-              numeric       1.061       0.844        0.244
-               symbol       1.078       0.836        0.259
-            uppercase       1.084       0.860        0.218
+          combination       0.871       0.399        1.326
+                 none       1.002       0.651        0.619
+              numeric       1.061       0.765        0.387
+               symbol       1.078       0.740        0.435
+            uppercase       1.084       0.747        0.420
    best-to-worst vs human : ['uppercase', 'symbol', 'numeric', 'none', 'combination']
-   best-to-worst vs leak  : ['combination', 'none', 'symbol', 'numeric', 'uppercase']
-   Spearman rho = -0.900
-   leaked bits by length: 0.318 to 0.459
+   best-to-worst vs leak  : ['combination', 'none', 'symbol', 'uppercase', 'numeric']
+   Spearman rho = -0.700
+   leaked bits by length: 0.502 to 0.664
 -- M4_TypeFormer
 substitution_category  human_bits  leaked_fmr  leaked_bits
-          combination       1.908       0.510        0.971
-                 none       2.047       0.683        0.550
-              numeric       2.089       0.807        0.309
-               symbol       2.113       0.794        0.333
-            uppercase       2.095       0.803        0.317
+          combination       1.908       0.460        1.120
+                 none       2.047       0.702        0.510
+              numeric       2.089       0.790        0.340
+               symbol       2.113       0.764        0.388
+            uppercase       2.095       0.775        0.368
    best-to-worst vs human : ['symbol', 'uppercase', 'numeric', 'none', 'combination']
    best-to-worst vs leak  : ['combination', 'none', 'symbol', 'uppercase', 'numeric']
    Spearman rho = -0.600
-   leaked bits by length: 0.411 to 0.505
+   leaked bits by length: 0.443 to 0.558
 
 ------------------------------------------------------------------------------------
 LOGISTIC MODEL (as exp6), two-week leak for A3 and A4
@@ -61,45 +61,45 @@ observations (cells): 2,115,460   underlying trials: 19,001,396
 clusters (participants): 85
 
                                                                   coef  odds_ratio     se        z      p
-Intercept                                                       0.8504      2.3406 0.0916   9.2871 0.0000
-adversary[T.A0_human_naive]                                    -0.2146      0.8069 0.0614  -3.4962 0.0005
-adversary[T.A2_synth_population]                               -0.0053      0.9947 0.0499  -0.1065 0.9152
-adversary[T.A3_synth_speed]                                    -0.4468      0.6397 0.1032  -4.3301 0.0000
-adversary[T.A4_synth_keyed]                                     1.0672      2.9073 0.0996  10.7160 0.0000
-adversary[T.A0_human_naive]:C(mechanism)[T.M2_ShallowML]        0.1361      1.1458 0.0328   4.1456 0.0000
-adversary[T.A2_synth_population]:C(mechanism)[T.M2_ShallowML]   0.6112      1.8426 0.0544  11.2447 0.0000
-adversary[T.A3_synth_speed]:C(mechanism)[T.M2_ShallowML]        0.3049      1.3565 0.0543   5.6191 0.0000
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M2_ShallowML]        0.2033      1.2254 0.0951   2.1379 0.0325
-adversary[T.A0_human_naive]:C(mechanism)[T.M3_TypeNet]          0.3008      1.3509 0.0314   9.5741 0.0000
-adversary[T.A2_synth_population]:C(mechanism)[T.M3_TypeNet]     0.5497      1.7328 0.0428  12.8519 0.0000
-adversary[T.A3_synth_speed]:C(mechanism)[T.M3_TypeNet]         -0.1029      0.9022 0.0859  -1.1982 0.2308
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M3_TypeNet]         -0.9942      0.3700 0.1421  -6.9986 0.0000
-adversary[T.A0_human_naive]:C(mechanism)[T.M4_TypeFormer]       0.2270      1.2548 0.0362   6.2715 0.0000
-adversary[T.A2_synth_population]:C(mechanism)[T.M4_TypeFormer]  0.4790      1.6145 0.0955   5.0173 0.0000
-adversary[T.A3_synth_speed]:C(mechanism)[T.M4_TypeFormer]       1.0162      2.7628 0.0969  10.4880 0.0000
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M4_TypeFormer]       0.1055      1.1113 0.1351   0.7812 0.4347
-adversary[T.A0_human_naive]:C(substitution)[T.none]            -0.0682      0.9340 0.0420  -1.6242 0.1043
-adversary[T.A2_synth_population]:C(substitution)[T.none]       -0.1826      0.8331 0.0336  -5.4277 0.0000
-adversary[T.A3_synth_speed]:C(substitution)[T.none]             0.5543      1.7407 0.0820   6.7622 0.0000
-adversary[T.A4_synth_keyed]:C(substitution)[T.none]             1.2285      3.4162 0.1209  10.1637 0.0000
-adversary[T.A0_human_naive]:C(substitution)[T.numeric]         -0.0531      0.9482 0.0254  -2.0925 0.0364
-adversary[T.A2_synth_population]:C(substitution)[T.numeric]    -0.1767      0.8381 0.0329  -5.3627 0.0000
-adversary[T.A3_synth_speed]:C(substitution)[T.numeric]          1.3017      3.6755 0.0651  19.9833 0.0000
-adversary[T.A4_synth_keyed]:C(substitution)[T.numeric]          1.7866      5.9694 0.1236  14.4598 0.0000
-adversary[T.A0_human_naive]:C(substitution)[T.symbol]          -0.0838      0.9196 0.0244  -3.4324 0.0006
-adversary[T.A2_synth_population]:C(substitution)[T.symbol]     -0.1302      0.8779 0.0378  -3.4422 0.0006
-adversary[T.A3_synth_speed]:C(substitution)[T.symbol]           1.2081      3.3472 0.0587  20.5984 0.0000
-adversary[T.A4_synth_keyed]:C(substitution)[T.symbol]           1.7070      5.5123 0.1078  15.8388 0.0000
-adversary[T.A0_human_naive]:C(substitution)[T.uppercase]       -0.0712      0.9313 0.0368  -1.9345 0.0531
-adversary[T.A2_synth_population]:C(substitution)[T.uppercase]  -0.2046      0.8150 0.0361  -5.6652 0.0000
-adversary[T.A3_synth_speed]:C(substitution)[T.uppercase]        1.0847      2.9585 0.0709  15.2909 0.0000
-adversary[T.A4_synth_keyed]:C(substitution)[T.uppercase]        1.7951      6.0198 0.1349  13.3061 0.0000
-delta_c                                                         0.2084      1.2317 0.0123  16.9354 0.0000
-adversary[T.A0_human_naive]:delta_c                             0.0183      1.0185 0.0063   2.8902 0.0038
-adversary[T.A2_synth_population]:delta_c                        0.0490      1.0502 0.0065   7.5756 0.0000
-adversary[T.A3_synth_speed]:delta_c                             0.0463      1.0474 0.0116   3.9944 0.0001
-adversary[T.A4_synth_keyed]:delta_c                             0.1007      1.1060 0.0209   4.8160 0.0000
-length_c                                                       -0.1347      0.8740 0.0035 -38.7919 0.0000
+Intercept                                                       0.8449      2.3277 0.0909   9.2992 0.0000
+adversary[T.A0_human_naive]                                    -0.2150      0.8066 0.0614  -3.5025 0.0005
+adversary[T.A2_synth_population]                               -0.0057      0.9943 0.0500  -0.1139 0.9094
+adversary[T.A3_synth_speed]                                    -0.4473      0.6394 0.1032  -4.3330 0.0000
+adversary[T.A4_synth_keyed]                                     0.3422      1.4080 0.0862   3.9699 0.0001
+adversary[T.A0_human_naive]:C(mechanism)[T.M2_ShallowML]        0.1361      1.1458 0.0328   4.1450 0.0000
+adversary[T.A2_synth_population]:C(mechanism)[T.M2_ShallowML]   0.6114      1.8430 0.0544  11.2423 0.0000
+adversary[T.A3_synth_speed]:C(mechanism)[T.M2_ShallowML]        0.3050      1.3566 0.0543   5.6183 0.0000
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M2_ShallowML]        0.7443      2.1049 0.0746   9.9806 0.0000
+adversary[T.A0_human_naive]:C(mechanism)[T.M3_TypeNet]          0.3009      1.3511 0.0314   9.5783 0.0000
+adversary[T.A2_synth_population]:C(mechanism)[T.M3_TypeNet]     0.5499      1.7331 0.0428  12.8514 0.0000
+adversary[T.A3_synth_speed]:C(mechanism)[T.M3_TypeNet]         -0.1030      0.9021 0.0859  -1.1981 0.2309
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M3_TypeNet]         -0.4101      0.6636 0.0870  -4.7136 0.0000
+adversary[T.A0_human_naive]:C(mechanism)[T.M4_TypeFormer]       0.2271      1.2549 0.0362   6.2706 0.0000
+adversary[T.A2_synth_population]:C(mechanism)[T.M4_TypeFormer]  0.4792      1.6148 0.0955   5.0181 0.0000
+adversary[T.A3_synth_speed]:C(mechanism)[T.M4_TypeFormer]       1.0166      2.7637 0.0969  10.4886 0.0000
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M4_TypeFormer]       1.0106      2.7472 0.1073   9.4204 0.0000
+adversary[T.A0_human_naive]:C(substitution)[T.none]            -0.0681      0.9342 0.0420  -1.6210 0.1050
+adversary[T.A2_synth_population]:C(substitution)[T.none]       -0.1825      0.8332 0.0336  -5.4245 0.0000
+adversary[T.A3_synth_speed]:C(substitution)[T.none]             0.5547      1.7414 0.0820   6.7644 0.0000
+adversary[T.A4_synth_keyed]:C(substitution)[T.none]             0.7887      2.2006 0.0868   9.0875 0.0000
+adversary[T.A0_human_naive]:C(substitution)[T.numeric]         -0.0530      0.9484 0.0254  -2.0873 0.0369
+adversary[T.A2_synth_population]:C(substitution)[T.numeric]    -0.1765      0.8382 0.0330  -5.3565 0.0000
+adversary[T.A3_synth_speed]:C(substitution)[T.numeric]          1.3023      3.6778 0.0651  19.9902 0.0000
+adversary[T.A4_synth_keyed]:C(substitution)[T.numeric]          1.2872      3.6227 0.0766  16.7949 0.0000
+adversary[T.A0_human_naive]:C(substitution)[T.symbol]          -0.0838      0.9196 0.0244  -3.4317 0.0006
+adversary[T.A2_synth_population]:C(substitution)[T.symbol]     -0.1302      0.8780 0.0378  -3.4399 0.0006
+adversary[T.A3_synth_speed]:C(substitution)[T.symbol]           1.2086      3.3487 0.0587  20.5984 0.0000
+adversary[T.A4_synth_keyed]:C(substitution)[T.symbol]           1.2031      3.3303 0.0733  16.4059 0.0000
+adversary[T.A0_human_naive]:C(substitution)[T.uppercase]       -0.0710      0.9314 0.0368  -1.9310 0.0535
+adversary[T.A2_synth_population]:C(substitution)[T.uppercase]  -0.2045      0.8151 0.0361  -5.6598 0.0000
+adversary[T.A3_synth_speed]:C(substitution)[T.uppercase]        1.0852      2.9601 0.0709  15.2978 0.0000
+adversary[T.A4_synth_keyed]:C(substitution)[T.uppercase]        1.1741      3.2352 0.0808  14.5309 0.0000
+delta_c                                                         0.2085      1.2318 0.0123  16.9332 0.0000
+adversary[T.A0_human_naive]:delta_c                             0.0183      1.0185 0.0063   2.8903 0.0038
+adversary[T.A2_synth_population]:delta_c                        0.0490      1.0502 0.0065   7.5719 0.0000
+adversary[T.A3_synth_speed]:delta_c                             0.0463      1.0474 0.0116   3.9933 0.0001
+adversary[T.A4_synth_keyed]:delta_c                             0.0707      1.0733 0.0138   5.1425 0.0000
+length_c                                                       -0.1355      0.8733 0.0034 -40.3355 0.0000
 
 ------------------------------------------------------------------------------
 SENSITIVITY: linear probability model, same clustering
@@ -107,26 +107,26 @@ SENSITIVITY: linear probability model, same clustering
                                                                 logit_p  linear_p  logit_sign  linear_sign  agree
 Intercept                                                        0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A0_human_naive]                                      0.0005    0.0002     -1.0000      -1.0000   True
-adversary[T.A2_synth_population]                                 0.9152    0.1817     -1.0000      -1.0000   True
+adversary[T.A2_synth_population]                                 0.9094    0.1807     -1.0000      -1.0000   True
 adversary[T.A3_synth_speed]                                      0.0000    0.0000     -1.0000      -1.0000   True
-adversary[T.A4_synth_keyed]                                      0.0000    0.0000      1.0000       1.0000   True
+adversary[T.A4_synth_keyed]                                      0.0001    0.0033      1.0000       1.0000   True
 adversary[T.A0_human_naive]:C(mechanism)[T.M2_ShallowML]         0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A2_synth_population]:C(mechanism)[T.M2_ShallowML]    0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A3_synth_speed]:C(mechanism)[T.M2_ShallowML]         0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M2_ShallowML]         0.0325    0.0000      1.0000       1.0000   True
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M2_ShallowML]         0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A0_human_naive]:C(mechanism)[T.M3_TypeNet]           0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A2_synth_population]:C(mechanism)[T.M3_TypeNet]      0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A3_synth_speed]:C(mechanism)[T.M3_TypeNet]           0.2308    0.2825     -1.0000      -1.0000   True
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M3_TypeNet]           0.0000    0.0000     -1.0000      -1.0000   True
+adversary[T.A3_synth_speed]:C(mechanism)[T.M3_TypeNet]           0.2309    0.2825     -1.0000      -1.0000   True
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M3_TypeNet]           0.0000    0.0006     -1.0000      -1.0000   True
 adversary[T.A0_human_naive]:C(mechanism)[T.M4_TypeFormer]        0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A2_synth_population]:C(mechanism)[T.M4_TypeFormer]   0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A3_synth_speed]:C(mechanism)[T.M4_TypeFormer]        0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A4_synth_keyed]:C(mechanism)[T.M4_TypeFormer]        0.4347    0.0000      1.0000       1.0000  False
-adversary[T.A0_human_naive]:C(substitution)[T.none]              0.1043    0.0661     -1.0000      -1.0000   True
+adversary[T.A4_synth_keyed]:C(mechanism)[T.M4_TypeFormer]        0.0000    0.0000      1.0000       1.0000   True
+adversary[T.A0_human_naive]:C(substitution)[T.none]              0.1050    0.0663     -1.0000      -1.0000   True
 adversary[T.A2_synth_population]:C(substitution)[T.none]         0.0000    0.0000     -1.0000      -1.0000   True
 adversary[T.A3_synth_speed]:C(substitution)[T.none]              0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A4_synth_keyed]:C(substitution)[T.none]              0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A0_human_naive]:C(substitution)[T.numeric]           0.0364    0.0163     -1.0000      -1.0000   True
+adversary[T.A0_human_naive]:C(substitution)[T.numeric]           0.0369    0.0164     -1.0000      -1.0000   True
 adversary[T.A2_synth_population]:C(substitution)[T.numeric]      0.0000    0.0000     -1.0000      -1.0000   True
 adversary[T.A3_synth_speed]:C(substitution)[T.numeric]           0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A4_synth_keyed]:C(substitution)[T.numeric]           0.0000    0.0000      1.0000       1.0000   True
@@ -134,18 +134,18 @@ adversary[T.A0_human_naive]:C(substitution)[T.symbol]            0.0006    0.000
 adversary[T.A2_synth_population]:C(substitution)[T.symbol]       0.0006    0.0153     -1.0000      -1.0000   True
 adversary[T.A3_synth_speed]:C(substitution)[T.symbol]            0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A4_synth_keyed]:C(substitution)[T.symbol]            0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A0_human_naive]:C(substitution)[T.uppercase]         0.0531    0.0266     -1.0000      -1.0000  False
+adversary[T.A0_human_naive]:C(substitution)[T.uppercase]         0.0535    0.0267     -1.0000      -1.0000  False
 adversary[T.A2_synth_population]:C(substitution)[T.uppercase]    0.0000    0.0000     -1.0000      -1.0000   True
 adversary[T.A3_synth_speed]:C(substitution)[T.uppercase]         0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A4_synth_keyed]:C(substitution)[T.uppercase]         0.0000    0.0000      1.0000       1.0000   True
 delta_c                                                          0.0000    0.0000      1.0000       1.0000   True
 adversary[T.A0_human_naive]:delta_c                              0.0038    0.0018      1.0000       1.0000   True
 adversary[T.A2_synth_population]:delta_c                         0.0000    0.0000      1.0000       1.0000   True
-adversary[T.A3_synth_speed]:delta_c                              0.0001    0.7877      1.0000      -1.0000  False
+adversary[T.A3_synth_speed]:delta_c                              0.0001    0.7876      1.0000      -1.0000  False
 adversary[T.A4_synth_keyed]:delta_c                              0.0000    0.0000      1.0000      -1.0000  False
 length_c                                                         0.0000    0.0000     -1.0000      -1.0000   True
 
-terms where the two specifications disagree on sign or significance: 4
+terms where the two specifications disagree on sign or significance: 3
 => CHECK: some conclusions depend on the link function, as in paper 1
 
 ------------------------------------------------------------------------------------
@@ -160,18 +160,18 @@ combination   0.349
 
 COVERAGE MODEL (coverage only), two-way clustered on participant and password
                       coef  se_2way       z      p
-Intercept           2.1052   0.1867 11.2780 0.0000
-digraph_coverage_c  1.3466   0.6802  1.9798 0.0477
-length_c           -0.0595   0.0387 -1.5351 0.1248
+Intercept           1.0923   0.1326  8.2353 0.0000
+digraph_coverage_c  1.0736   0.3732  2.8765 0.0040
+length_c           -0.0840   0.0257 -3.2638 0.0011
 
 COVERAGE MODEL (both), two-way clustered on participant and password
                                          coef  se_2way       z      p
-Intercept                              1.4365   0.2792  5.1447 0.0000
-C(substitution_category)[T.none]       0.5188   0.4004  1.2957 0.1951
-C(substitution_category)[T.numeric]    1.0377   0.3648  2.8447 0.0044
-C(substitution_category)[T.symbol]     1.0139   0.3505  2.8931 0.0038
-C(substitution_category)[T.uppercase]  0.9911   0.2918  3.3969 0.0007
-digraph_coverage_c                     1.0290   0.5927  1.7360 0.0826
-length_c                              -0.0484   0.0463 -1.0459 0.2956
-n_shifted_c                            0.1364   0.1654  0.8250 0.4094
-n_repeated_c                          -0.0175   0.1053 -0.1658 0.8683
+Intercept                              0.6735   0.1854  3.6322 0.0003
+C(substitution_category)[T.none]       0.2984   0.2516  1.1863 0.2355
+C(substitution_category)[T.numeric]    0.7044   0.2190  3.2160 0.0013
+C(substitution_category)[T.symbol]     0.6219   0.2321  2.6793 0.0074
+C(substitution_category)[T.uppercase]  0.5018   0.1862  2.6946 0.0070
+digraph_coverage_c                     0.9887   0.3718  2.6593 0.0078
+length_c                              -0.0843   0.0305 -2.7642 0.0057
+n_shifted_c                            0.1661   0.0946  1.7561 0.0791
+n_repeated_c                           0.0160   0.0761  0.2109 0.8329

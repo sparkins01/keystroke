@@ -42,7 +42,8 @@ from exp2_transfer import (canonical_keys, per_password_tables, population_profi
 RESULT_DIR = os.environ.get('KD_ADVERSARY_RESULT_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 BPCER_BUDGETS = [0.01, 0.02, 0.05]     # genuine samples the detector may reject
 ATTACKS = ['A2_population', 'A2_sampled',
-           'A4_keyed_median_full', 'A4_keyed_sampled_full']
+           'A4_keyed_median_early', 'A4_keyed_sampled_early', 'A4_keyed_lowvar_early',
+           'A4_keyed_median_full', 'A4_keyed_sampled_full', 'A4_keyed_lowvar_full']
 
 
 def centrality(X, mu, scale):

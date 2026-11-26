@@ -27,48 +27,48 @@ M4_TypeFormer    38370           0.680           0.967      0.768          0.200
 A4 synthetic, keyed, 2-week leak,  delta = 0
 --------------------------------------------------------------------------------
     mechanism  n_units  single_attempt  pooled_formula  empirical  overstatement
- M1_Manhattan    23709           0.888           0.999      0.911          0.087
- M2_ShallowML    23709           0.851           0.997      0.900          0.097
-   M3_TypeNet    23709           0.756           0.986      0.806          0.180
-M4_TypeFormer    23709           0.726           0.979      0.773          0.206
+ M1_Manhattan    23709           0.745           0.983      0.879          0.104
+ M2_ShallowML    23709           0.777           0.989      0.909          0.080
+   M3_TypeNet    23709           0.665           0.962      0.857          0.105
+M4_TypeFormer    23709           0.701           0.973      0.848          0.125
 
 --------------------------------------------------------------------------------
 A4 synthetic, keyed, 2-week leak,  delta = 7
 --------------------------------------------------------------------------------
     mechanism  n_units  single_attempt  pooled_formula  empirical  overstatement
- M1_Manhattan     2902           0.952           1.000      0.960          0.040
- M2_ShallowML     2902           0.955           1.000      0.977          0.023
-   M3_TypeNet     2902           0.914           0.999      0.927          0.072
-M4_TypeFormer     2902           0.955           1.000      0.965          0.035
+ M1_Manhattan     2902           0.899           0.999      0.958          0.041
+ M2_ShallowML     2902           0.937           1.000      0.988          0.012
+   M3_TypeNet     2902           0.871           0.998      0.959          0.039
+M4_TypeFormer     2902           0.946           1.000      0.977          0.022
 
 --------------------------------------------------------------------------------
 A4 synthetic, keyed, full leak,  delta = 0
 --------------------------------------------------------------------------------
     mechanism  n_units  single_attempt  pooled_formula  empirical  overstatement
- M1_Manhattan    23709           0.914           0.999      0.930          0.069
- M2_ShallowML    23709           0.890           0.999      0.925          0.074
-   M3_TypeNet    23709           0.788           0.990      0.827          0.163
-M4_TypeFormer    23709           0.774           0.988      0.807          0.181
+ M1_Manhattan    23709           0.752           0.985      0.889          0.095
+ M2_ShallowML    23709           0.799           0.992      0.935          0.057
+   M3_TypeNet    23709           0.682           0.968      0.879          0.088
+M4_TypeFormer    23709           0.721           0.978      0.876          0.103
 
 --------------------------------------------------------------------------------
 A4 synthetic, keyed, full leak,  delta = 7
 --------------------------------------------------------------------------------
     mechanism  n_units  single_attempt  pooled_formula  empirical  overstatement
- M1_Manhattan     2902           0.942           1.000      0.950          0.049
- M2_ShallowML     2902           0.930           1.000      0.949          0.051
-   M3_TypeNet     2902           0.898           0.999      0.912          0.087
-M4_TypeFormer     2902           0.921           1.000      0.929          0.070
+ M1_Manhattan     2902           0.888           0.999      0.950          0.049
+ M2_ShallowML     2902           0.916           0.999      0.980          0.020
+   M3_TypeNet     2902           0.857           0.997      0.955          0.042
+M4_TypeFormer     2902           0.917           0.999      0.958          0.041
 
 --------------------------------------------------------------------------------
 Heterogeneity across victims (single-attempt success, A4 keyed, delta=0)
 --------------------------------------------------------------------------------
-A4 synthetic, keyed, 2-week leak | M1_Manhattan:  median 0.90  IQR 0.86-0.93  always vulnerable (>0.95): 13/85  resistant (<0.5): 0/85
-A4 synthetic, keyed, 2-week leak | M2_ShallowML:  median 0.93  IQR 0.78-0.98  always vulnerable (>0.95): 32/85  resistant (<0.5): 6/85
-A4 synthetic, keyed, 2-week leak | M3_TypeNet:  median 0.76  IQR 0.70-0.84  always vulnerable (>0.95): 6/85  resistant (<0.5): 3/85
-A4 synthetic, keyed, 2-week leak | M4_TypeFormer:  median 0.81  IQR 0.64-0.88  always vulnerable (>0.95): 12/85  resistant (<0.5): 14/85
-A4 synthetic, keyed, full leak | M1_Manhattan:  median 0.93  IQR 0.89-0.96  always vulnerable (>0.95): 29/85  resistant (<0.5): 0/85
-A4 synthetic, keyed, full leak | M2_ShallowML:  median 0.94  IQR 0.83-0.99  always vulnerable (>0.95): 35/85  resistant (<0.5): 2/85
-A4 synthetic, keyed, full leak | M3_TypeNet:  median 0.79  IQR 0.72-0.86  always vulnerable (>0.95): 7/85  resistant (<0.5): 1/85
-A4 synthetic, keyed, full leak | M4_TypeFormer:  median 0.81  IQR 0.72-0.91  always vulnerable (>0.95): 12/85  resistant (<0.5): 6/85
+A4 synthetic, keyed, 2-week leak | M1_Manhattan:  median 0.75  IQR 0.70-0.81  always vulnerable (>0.95): 1/85  resistant (<0.5): 0/85
+A4 synthetic, keyed, 2-week leak | M2_ShallowML:  median 0.84  IQR 0.66-0.94  always vulnerable (>0.95): 20/85  resistant (<0.5): 11/85
+A4 synthetic, keyed, 2-week leak | M3_TypeNet:  median 0.64  IQR 0.58-0.73  always vulnerable (>0.95): 4/85  resistant (<0.5): 5/85
+A4 synthetic, keyed, 2-week leak | M4_TypeFormer:  median 0.72  IQR 0.62-0.84  always vulnerable (>0.95): 7/85  resistant (<0.5): 12/85
+A4 synthetic, keyed, full leak | M1_Manhattan:  median 0.76  IQR 0.69-0.82  always vulnerable (>0.95): 1/85  resistant (<0.5): 1/85
+A4 synthetic, keyed, full leak | M2_ShallowML:  median 0.84  IQR 0.69-0.96  always vulnerable (>0.95): 24/85  resistant (<0.5): 9/85
+A4 synthetic, keyed, full leak | M3_TypeNet:  median 0.66  IQR 0.60-0.74  always vulnerable (>0.95): 5/85  resistant (<0.5): 3/85
+A4 synthetic, keyed, full leak | M4_TypeFormer:  median 0.76  IQR 0.65-0.84  always vulnerable (>0.95): 7/85  resistant (<0.5): 10/85
 
 largest overstatement by the pooled formula: 0.260

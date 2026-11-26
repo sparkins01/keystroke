@@ -73,9 +73,12 @@ write.
 | 14 | `exp15_two_week.py` | The composition, model and coverage analyses on the two-week leak |
 | 15 | `exp16_robustness.py` | Marginal effects, dependence between trials, threshold calibration |
 | 16 | `exp17_rescore_analyse.py` | Analysis of the scores from `exp14_rescore.py` |
-| 17 | `generate_figures.py` | The figures, written to `figures/` |
+| 17 | `exp19_operating_points.py` | Budgets from 1 to 25%, attack success relative to genuine acceptance, and success per victim |
+| 18 | `exp20_published_attacks.py`, then `exp20_published_attacks.py --analyse` | The attacks of Negi et al. (2018) and a key-distance variant, as comparators |
+| 19 | `exp21_retrain.py --configs size17 size34`, then `exp21_retrain.py --analyse` | M2 to M4 retrained on 17 and 34 training participants |
+| 20 | `generate_figures.py` | The figures, written to `figures/` |
 
-There is no experiment 13. `lopo.py` holds the threshold procedure used by every
+There are no experiments 13 and 18. `lopo.py` holds the threshold procedure used by every
 analysis: leave-one-participant-out within each fold, calibrated separately at
 each enrolment-to-query gap.
 
@@ -85,7 +88,8 @@ fresh clone runs with no configuration. Override them with `KD_DATA_DIR`,
 
 Scripts that train the embedding models (`exp3_m4.py`, `exp4_ladder.py`) take
 roughly 40 minutes each on a consumer GPU and cache the trained encoders.
-`exp14_rescore.py` reuses those encoders.
+`exp14_rescore.py` and `exp20_published_attacks.py` reuse those encoders.
+`exp21_retrain.py` trains its own, which takes about an hour per configuration.
 
 ## Where each result comes from
 
@@ -94,24 +98,41 @@ roughly 40 minutes each on a consumer GPU and cache the trained encoders.
 | Table 1 | `exp7_summary.txt`, `exp7_cmu_calibration.csv` |
 | Tables 2 and 3, Figures 2 and 3 | `exp3_comparison.csv` |
 | RQ2 | `exp1_summary.txt`, `exp1b_summary.txt` |
-| Tables 4 and 6 | `exp9_intervals.csv` |
-| Table 5, Figure 4 | `exp8_retry.csv`, `exp8_retry_curve.csv` |
-| Table 7, Figure 5 | `exp5_policy_early.csv`, `exp15_summary.txt` |
-| Table 8, Figure 6 | `exp5b_coverage_early.csv`, `exp15_summary.txt` |
+| Table 4 | `exp9_intervals.csv` |
+| Table 5, Figure 4 | `exp8_retry.csv`, `exp8_retry_curve.csv`; the A2 and A3 rows from `exp19_operating_points.csv` |
+| Attack success relative to genuine acceptance (Section 5.3) | `exp19_summary.txt`, `exp19_operating_points.csv` |
+| Table 6 | `exp19_victims.csv`, `exp19_summary.txt` |
+| Table 7, Table A.2 | `exp19_operating_points.csv`, `exp19_summary.txt` |
+| Table 8, Figure 5 | `exp5_policy_early.csv`, `exp15_summary.txt` |
+| Table 9, Figure 6 | `exp5b_coverage_early.csv`, `exp15_summary.txt` |
 | Statistical model, two-week leak | `exp15_summary.txt` |
 | Statistical model, full leak | `exp6_summary.txt` |
 | Coverage model | `exp15_summary.txt`, and `exp10_summary.txt` for the full leak |
 | Leak budget | `exp11_summary.txt` |
 | Marginal effects, dependence, thresholds | `exp16_summary.txt`, `exp16_thresholds.csv` |
-| Table 9, within-session retries | `exp17_summary.txt`, `exp17_causal.csv`, `exp17_session_retry.csv` |
-| Table 10 | `exp12_summary.txt`, `exp12_detection.csv` |
+| Table 10, within-session retries | `exp17_summary.txt`, `exp17_causal.csv`, `exp17_session_retry.csv` |
+| Table 11 | `exp20_summary.txt`, `exp20_published_attacks.csv` |
+| Table 12 | `exp21_summary.txt`, `exp21_retrain.csv` |
+| Table 13 | `exp12_summary.txt`, `exp12_detection.csv` |
 
 Figure 1 is a diagram drawn in the paper's source. `generate_figures.py` writes
 `fig1` to `fig5`, which are Figures 2 to 6 in the paper.
 
 `exp1_security_table.csv`, `exp2_attack_table.csv`, `exp2_summary.txt` and
 `exp6_retry.csv` come from earlier stages of the pipeline and are not cited in
-the paper. Use the files above for the reported figures.
+the paper. Use the files above for the reported figures. `exp2_attack_table.csv`
+and `exp2_summary.txt` also predate the corrected A4 generator described below.
+
+## Second revision
+
+In the second revision, the sampled A4 generator in `exp2_transfer.py` was
+corrected to match the paper. It previously drew from per-password medians and
+gave characters and digraphs missing from the victim's profile a fixed value.
+Every value is now a draw from the observed distribution, and the fallback is a
+draw from the population at that position, rescaled by the victim's typing speed.
+The previous form is kept under the label `A4_keyed_lowvar_*` for comparison.
+Every result involving A4 was regenerated. The results for A0 to A3 did not
+change.
 
 ## Labels used in the code and results
 
@@ -123,10 +144,15 @@ the paper. Use the files above for the reported figures.
 | `*_early` | The two-week leak, weeks 1 and 2 |
 | `*_full` | The full leak, weeks 1 to 8 |
 | `*_median_*`, `A2_population` | The median form, reported only in Table 3 |
+| `A4_keyed_lowvar_*` | The A4 generator before the second revision, not reported |
+| `A2_kpp_targeted`, `A2_kpp_indisc` | The targeted and indiscriminate attacks of Negi et al. (2018) |
+| `A4_kpp`, `A4_distance` | A4 with diversified guesses, and the key-distance variant |
+| `size17`, `size34` | M2 to M4 retrained on 17 and 34 training participants |
 | `M1` to `M4`, `Manhattan`, `ShallowML`, `TypeNet`, `TypeFormer` | M1 distance, M2 classifier, M3 recurrent, M4 transformer |
 | paper 1 | The template ageing study in the repository root |
 | R0 | The original submission of this paper |
 | R1 | The revised submission |
+| R2 | The second revision |
 
 Comments that mention a reviewer point to the review comment that led to the
 analysis.
